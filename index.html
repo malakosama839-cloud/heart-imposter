@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#040b16">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>HEART IMPOSTER</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040b16'/%3E%3Cpath d='M32 52S10 38 10 22a11 11 0 0 1 22-5 11 11 0 0 1 22 5c0 16-22 30-22 30z' fill='%23ef4444'/%3E%3Cpath d='M14 32h10l4-8 6 16 4-8h12' fill='none' stroke='%23e0f7ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/game-modals.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div id="screens">
+    <section id="scr-opening" class="screen"></section>
+    <section id="scr-auth" class="screen solid"></section>
+    <section id="scr-menu" class="screen translucent"></section>
+    <section id="scr-modes" class="screen solid"></section>
+    <section id="scr-custom" class="screen solid"></section>
+    <section id="scr-survival" class="screen solid"></section>
+    <section id="scr-practice" class="screen solid"></section>
+    <section id="scr-online" class="screen solid"></section>
+    <section id="scr-profile" class="screen solid"></section>
+    <section id="scr-collection" class="screen solid"></section>
+    <section id="scr-achievements" class="screen solid"></section>
+    <section id="scr-settings" class="screen solid"></section>
+    <section id="scr-howto" class="screen solid"></section>
+    <section id="scr-briefing" class="screen solid"></section>
+    <section id="scr-results" class="screen solid"></section>
+
+    <section id="scr-game" class="screen">
+      <canvas id="worldCanvas" class="world-canvas"></canvas>
+      <div id="hud" class="hud">
+        <div class="hud-top">
+          <button id="hudPause" class="hud-btn pause-btn" aria-label="Pause">II</button>
+          <div class="hud-room"><b id="hudRoom">Main Corridor</b><small id="hudRoomSub">HeartLab Medical Center</small></div>
+          <div id="hudTimeWrap" class="hud-time"><small>Shift Clock</small><b id="hudTime">12:00</b></div>
+          <div class="hud-stats">
+            <div class="hud-stat"><b id="hudTasks">0/0</b><small>Tasks</small></div>
+            <div class="hud-stat"><b id="hudScore">0</b><small>Score</small></div>
+          </div>
+          <div class="hud-actions">
+            <button id="hudNotebook" class="hud-btn"><span class="hb-long">Notebook</span> <i id="hudClueBadge">0</i></button>
+            <button id="hudBoard" class="hud-btn"><span class="hb-long">Suspects</span></button>
+            <button id="hudMap" class="hud-btn">Map</button>
+            <button id="hudMeeting" class="hud-btn accent"><span class="hb-long">Meeting</span> <i id="hudMeetBadge">0</i></button>
+          </div>
+        </div>
+
+        <div id="hudObjectives" class="hud-objectives">
+          <div id="objImposter" class="obj-chip"><span class="oc-dot"></span><span><b>Imposters</b> <span id="objImposterText">evidence pending</span></span></div>
+          <div id="objScar" class="obj-chip"><span class="oc-dot"></span><span><b>Scar reconstruction</b> <span id="objScarText">no evidence yet</span></span></div>
+        </div>
+
+        <div id="sabBanner" class="sab-banner hide" role="alert">
+          <div class="sb-top">
+            <div id="sabIco" class="sb-ico">!</div>
+            <div id="sabTitle" class="sb-title">Sabotage</div>
+            <div id="sabTime" class="sb-time">0:00</div>
+          </div>
+          <div id="sabSub" class="sb-sub"></div>
+          <div class="sb-bar"><i id="sabBarFill"></i></div>
+          <div class="sb-actions"><button id="sabMap" class="btn sm ghost">Show on map</button></div>
+        </div>
+
+        <div id="interactPrompt" class="interact-prompt hide"><span id="ipKey" class="ip-key">INTERACT</span><span id="ipLabel" class="ip-label"></span></div>
+
+        <div id="joyZone" class="joy-zone" aria-label="Movement joystick">
+          <div id="joyBase" class="joy-base"><div id="joyKnob" class="joy-knob"></div></div>
+        </div>
+        <button id="btnInteract" class="btn-interact" aria-label="Interact">
+          <span class="bi-ico">+</span><span id="btnInteractLabel">Interact</span><small id="btnInteractSub">nearby</small>
+        </button>
+      </div>
+    </section>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+</div>
+
+<script src="js/math-engine.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/data.js"></script>
+<script src="js/case-engine.js"></script>
+<script src="js/extra-levels.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/store.js"></script>
+<script src="js/avatars.js"></script>
+<script src="js/heart.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/world.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/ui-game.js"></script>
+</body>
+</html>
